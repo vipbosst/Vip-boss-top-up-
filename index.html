@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIP BOSS - Free Fire Top Up</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b12;color:white;font-family:Arial,sans-serif}
+header{background:#151925;padding:20px;text-align:center;border-bottom:2px solid #e5a52b}
+.logo{font-size:30px;font-weight:bold;color:#ffbd35}
+header p{color:#aaa}
+.container{max-width:650px;margin:auto;padding:16px}
+.hero{background:linear-gradient(135deg,#30130e,#171b2a);padding:25px;border-radius:15px;text-align:center;margin:15px 0}
+.hero h1{color:#ffbd35}
+.section{background:#151925;padding:18px;border-radius:13px;margin:15px 0}
+h3{color:#ffbd35}
+.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.package{background:#222a3a;border:2px solid #353e50;padding:16px 8px;border-radius:10px;text-align:center;cursor:pointer}
+.package.selected{border-color:#ffbd35;background:#382b18}
+.package strong{display:block;color:#ffbd35;font-size:19px}
+input{width:100%;padding:13px;margin:8px 0;background:#0c111d;border:1px solid #444;color:white;border-radius:8px}
+button{width:100%;padding:14px;background:#ffb72e;color:#17120a;border:0;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:12px}
+.pay{background:#202b3c;padding:12px;border-radius:8px;margin:10px 0}
+footer{text-align:center;color:#888;padding:25px}
+small{color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">👑 VIP BOSS</div>
+<p>FREE FIRE DIAMOND TOP UP STORE</p>
+</header>
+
+<div class="container">
+<div class="hero">
+<h1>🔥 VIP BOSS TOP UP</h1>
+<p>Fast & Trusted Diamond Top Up</p>
+<p>আপনার পছন্দের Diamond প্যাকেজ অর্ডার করুন।</p>
+</div>
+
+<div class="section">
+<h3>💎 Diamond Package নির্বাচন করুন</h3>
+<div class="packages">
+<div class="package" onclick="choose(this,'25 Diamonds')">
+<strong>25 💎</strong><small>৳ আপনার দাম</small>
+</div>
+<div class="package" onclick="choose(this,'50 Diamonds')">
+<strong>50 💎</strong><small>৳ আপনার দাম</small>
+</div>
+<div class="package" onclick="choose(this,'115 Diamonds')">
+<strong>115 💎</strong><small>৳ আপনার দাম</small>
+</div>
+<div class="package" onclick="choose(this,'240 Diamonds')">
+<strong>240 💎</strong><small>৳ আপনার দাম</small>
+</div>
+<div class="package" onclick="choose(this,'610 Diamonds')">
+<strong>610 💎</strong><small>৳ আপনার দাম</small>
+</div>
+<div class="package" onclick="choose(this,'1240 Diamonds')">
+<strong>1240 💎</strong><small>৳ আপনার দাম</small>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h3>🎮 Player Information</h3>
+<input id="player" placeholder="Free Fire Player UID">
+<input id="name" placeholder="আপনার নাম">
+</div>
+
+<div class="section">
+<h3>💳 Payment Method</h3>
+<div class="pay">
+<b>Personal bKash</b><br>01788766422
+</div>
+<div class="pay">
+<b>Personal Nagad</b><br>01309177269
+</div>
+<input id="method" placeholder="bKash অথবা Nagad লিখুন">
+<input id="trx" placeholder="Transaction ID">
+<button onclick="order()">অর্ডার করুন</button>
+</div>
+
+<div class="section">
+<h3>📞 Contact Us</h3>
+<p>WhatsApp: 01788766422</p>
+<button onclick="window.open('https://wa.me/8801788766422','_blank')">
+WhatsApp যোগাযোগ
+</button>
+</div>
+</div>
+
+<footer>
+© 2026 VIP BOSS. All Rights Reserved.
+</footer>
+
+<script>
+let selectedPackage="";
+function choose(el,pkg){
+document.querySelectorAll('.package').forEach(x=>x.classList.remove('selected'));
+el.classList.add('selected');
+selectedPackage=pkg;
+}
+function order(){
+let player=document.getElementById('player').value.trim();
+let name=document.getElementById('name').value.trim();
+let method=document.getElementById('method').value.trim();
+let trx=document.getElementById('trx').value.trim();
+
+if(!selectedPackage||!player||!name||!method||!trx){
+alert('সব তথ্য পূরণ করুন এবং Diamond Package নির্বাচন করুন।');
+return;
+}
+let msg=`VIP BOSS NEW ORDER
+Name: ${name}
+Player UID: ${player}
+Package: ${selectedPackage}
+Payment: ${method}
+Transaction ID: ${trx}`;
+window.open('https://wa.me/8801788766422?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+
+</body>
+  </html>
+  
